@@ -5,8 +5,7 @@ EvoBot 是一个基于 Python 构建、带有自进化能力的个人 AI 助手�
 ![Python](https://img.shields.io/badge/Python-3.11+-3776ab.svg)
 ![SQLite](https://img.shields.io/badge/SQLite-WAL%20%2B%20FTS5-003b57.svg)
 ![OpenAI Compatible](https://img.shields.io/badge/LLM-OpenAI%20Compatible-412991.svg)
-![Rich](https://img.shields.io/badge/CLI-Rich-f5a623.svg)
-![Tests](https://img.shields.io/badge/Tests-31%20Passed-2ea44f.svg)
+
 
 ## 功能概览
 
