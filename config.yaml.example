@@ -1,0 +1,45 @@
+model:
+  default: "deepseek-chat"
+  base_url: "https://api.deepseek.com/v1"
+  api_key_env: "EVOBOT_API_KEY"
+  context_length: 128000
+
+agent:
+  max_iterations: 90
+
+auxiliary:
+  compression: { model: null, base_url: null, api_key_env: null }
+  review:      { model: null, base_url: null, api_key_env: null }
+  curator:     { model: null, base_url: null, api_key_env: null }
+
+compression:
+  enabled: true
+  threshold: 0.50
+  target_ratio: 0.20
+  protect_first_n: 3
+  protect_last_n: 20
+  min_savings_pct: 10
+  breaker_strikes: 2
+  summary_failure_cooldown_seconds: 600
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 10
+
+skills:
+  creation_nudge_interval: 10
+
+curator:
+  enabled: true
+  interval_hours: 168
+  min_idle_hours: 2
+  stale_after_days: 14
+  archive_after_days: 30
+  consolidate: false
+
+terminal:
+  shell: null
+  timeout: 60

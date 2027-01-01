@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evobot"
+version = "0.1.0"
+description = "Self-improving personal AI agent with closed-loop skill lifecycle, hierarchical memory + prompt cache optimization, and multi-stage context compaction."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.40.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0.1",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+evobot = "evobot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evobot*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q --basetemp=.pytest_tmp"
