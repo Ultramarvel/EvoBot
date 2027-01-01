@@ -1,21 +1,21 @@
-# 🐑 EvoBot — 自进化通用智能体框架
+# 🐑 EvoBot — 带有自进化能力的个人 AI 助手
 
-一个带有自进化能力的 **Personal Agent**。系统围绕 **「闭环学习（Closed-Loop Learning）」** 设计，能够在复杂多轮任务中自动沉淀并持续迭代可复用技能、持久化用户偏好与跨会话历史记忆，并在长程执行中实现高效、可控的上下文治理。
+面向多轮工具调用与复杂长程任务场景设计的个人 AI 助手。系统围绕 **「执行 — 沉淀 — 复用 — 治理」** 的闭环学习架构，能够从复杂任务中沉淀并持续迭代可复用技能、持久化用户偏好与跨会话历史记忆，并在长程多轮执行中实现高效上下文治理。
 
 > 聚焦「技能沉淀与生命周期治理」「分层记忆与 Prompt Cache 协同」「多阶段上下文压缩」三大核心能力，架构轻量、机制透明、全量离线测试覆盖。
 
 ---
 
-## 系统架构
+## 闭环学习架构（执行 — 沉淀 — 复用 — 治理）
 
 ```mermaid
 flowchart TD
-    User["终端交互 CLI (Rich 流式输出)"] --> Loop["EvoBot 主循环 (ai_agent.py)"]
+    User["终端交互 CLI (Rich 流式输出)"] --> Loop["① 执行：EvoBot 主循环 (ai_agent.py)"]
 
-    subgraph Prefix["稳定前缀区 (Session 内冻结缓存)"]
+    subgraph Prefix["③ 复用：稳定前缀区 (Session 内冻结缓存)"]
         PB["PromptBuilder"]
         Snap["冻结记忆快照 (MEMORY.md / USER.md)"]
-        Idx["紧凑技能索引 (描述≤60字)"]
+        Idx["紧凑技能索引 (描述≤60字，按需 skill_view)"]
         PB --> Snap
         PB --> Idx
     end
@@ -30,11 +30,11 @@ flowchart TD
     Reg --> T2["记忆与检索: memory / session_search"]
     Reg --> T3["技能工具族: skills_list / skill_view / skill_manage"]
 
-    Loop -- "累计 10 次工具迭代 (异步守护线程)" --> BG["后台审查 Fork (共享前缀缓存 + 4工具白名单)"]
+    Loop -- "② 沉淀：累计 10 次工具迭代 (异步守护线程)" --> BG["后台审查 Fork (共享前缀缓存 + 4工具白名单)"]
     BG --> T2
     BG --> T3
 
-    CLI["启动 / 空闲定时检查"] -- "7天周期 + 2小时空闲" --> Cur["Curator 离线治理 (状态流转 + 可选 LLM 伞形合并)"]
+    CLI["启动 / 空闲定时检查"] -- "④ 治理：7天周期 + 2小时空闲" --> Cur["Curator 离线治理 (活跃-陈旧-归档 + 可选 LLM 伞形合并)"]
     Cur --> T3
 ```
 
